@@ -4,7 +4,7 @@
    and the whole shelf list. Add a page to followthedeed-data.js and every
    page's list and next/previous buttons update on their own. */
 (function () {
-  var SHELF_NAMES = { "000": "Start here", "100": "Statewide", "200": "Weber County", "300": "Davis County", "400": "Wasatch County", "500": "Summit County", "600": "Box Elder County" };
+  var SHELF_NAMES = { "000": "Start here", "100": "Statewide", "200": "Weber County", "300": "Davis County", "400": "Wasatch County", "500": "Summit County", "600": "Box Elder County", "700": "Utah County" };
   var box = document.getElementById("up-shelf");
   if (!box || typeof FOLLOWTHEDEED_CASES === "undefined") return;
   var list = FOLLOWTHEDEED_CASES.map(function(c){return {slug:c.file.replace(/\.html$/,""),callNumber:c.callNumber,shelf:c.shelf,name:c.title};}).sort(function (a, b) {

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The School Trust's Share: Overland | Follow the Deed | Utah Hive Politics</title>
+<meta name="description" content="Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. The agreement was changed twice to lower that share, by a 2020 letter agreement and a unanimous 2024 board vote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-deep:#081b34;
+    --panel:#102d54;
+    --cyan:#4FC3E8;
+    --cyan-dim: rgba(79,195,232,0.35);
+    --paper:#EDF2F7;
+    --paper-dim:#B9C7D6;
+    --nay:#E8A24F;
+    --yea:#4FC3E8;
+    --abs:#7A8CA3;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.55;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  a{color:var(--cyan);}
+
+  /* --- blueprint grid backdrop --- */
+  .blueprint-bg{
+    background-image:
+      linear-gradient(var(--cyan-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cyan-dim) 1px, transparent 1px);
+    background-size:32px 32px;
+    background-color:var(--navy-deep);
+    opacity:0.18;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  /* --- masthead --- */
+  header.masthead{
+    position:relative;
+    padding:64px 0 48px;
+    border-bottom:1px solid var(--cyan-dim);
+    overflow:hidden;
+  }
+  .case-tag{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .case-tag .reg-mark{
+    width:9px;height:9px;border:1px solid var(--cyan);border-radius:50%;
+    position:relative;
+  }
+  .case-tag .reg-mark::after{
+    content:"";position:absolute;top:50%;left:50%;
+    width:14px;height:1px;background:var(--cyan);
+    transform:translate(-50%,-50%);
+  }
+  .case-tag .reg-mark::before{
+    content:"";position:absolute;top:50%;left:50%;
+    width:1px;height:14px;background:var(--cyan);
+    transform:translate(-50%,-50%);
+  }
+  h1.title{
+    font-size:clamp(32px,5vw,52px);
+    font-weight:700;
+    line-height:1.08;
+    margin:0 0 20px;
+    max-width:16ch;
+  }
+  p.dek{
+    font-size:19px;
+    color:var(--paper-dim);
+    max-width:56ch;
+    margin:0 0 28px;
+  }
+  .byline{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--paper-dim);
+    border-top:1px dashed var(--cyan-dim);
+    padding-top:16px;
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+
+  /* --- sections --- */
+  section{padding:56px 0;position:relative;}
+  section + section{border-top:1px solid var(--cyan-dim);}
+  .sec-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--cyan);
+    letter-spacing:0.05em;
+    margin-bottom:10px;
+  }
+  h2{
+    font-size:clamp(24px,3.4vw,32px);
+    margin:0 0 18px;
+    max-width:22ch;
+  }
+  p{max-width:68ch;}
+  .lede{font-size:17px;color:var(--paper-dim);}
+
+  /* --- entity chain diagram (horizontal flow on wide screens) --- */
+  .chain{
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    gap:0;
+    margin:36px 0;
+    max-width:100%;
+  }
+  .chain-node{
+    border:1px solid var(--cyan-dim);
+    background:var(--panel);
+    padding:16px 16px;
+    position:relative;
+    flex:1 1 0;
+    min-width:0;
+  }
+  .chain-node .label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--cyan);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .chain-node .name{font-weight:600;font-size:15px;margin-bottom:4px;line-height:1.3;}
+  .chain-node .meta{font-size:12.5px;color:var(--paper-dim);}
+  .chain-connector{
+    flex:0 0 auto;
+    width:28px;
+    align-self:center;
+    height:1px;
+    background:repeating-linear-gradient(to right, var(--cyan) 0 4px, transparent 4px 9px);
+    position:relative;
+  }
+  .chain-connector::after{
+    content:"▶";
+    position:absolute;
+    top:-5px;
+    right:-2px;
+    font-size:9px;
+    color:var(--cyan);
+  }
+  @media (max-width:760px){
+    .chain{flex-direction:column;}
+    .chain-node{flex:1 1 auto;}
+    .chain-connector{
+      width:1px; height:28px; align-self:flex-start; margin-left:24px;
+      background:repeating-linear-gradient(to bottom, var(--cyan) 0 4px, transparent 4px 9px);
+    }
+    .chain-connector::after{content:"▼"; top:auto; bottom:-2px; left:-5px; right:auto;}
+  }
+
+  /* --- stat row --- */
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(130px,1fr));
+    gap:1px;
+    background:var(--cyan-dim);
+    margin:28px 0;
+    border:1px solid var(--cyan-dim);
+  }
+  .stat{
+    background:var(--panel);
+    padding:18px 16px;
+  }
+  .stat .num{font-family:var(--mono);font-size:24px;color:var(--cyan);font-weight:600;}
+  .stat .lbl{font-size:12.5px;color:var(--paper-dim);margin-top:4px;}
+
+  /* --- quote block --- */
+  blockquote{
+    margin:28px 0;
+    padding:18px 22px;
+    border-left:2px solid var(--cyan);
+    background:var(--panel);
+    font-size:16.5px;
+    color:var(--paper);
+  }
+  blockquote cite{
+    display:block;
+    margin-top:10px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--paper-dim);
+    font-style:normal;
+  }
+
+  /* --- vote table --- */
+  .vote-table-wrap{overflow-x:auto;margin:28px 0;}
+  table.votes{
+    border-collapse:collapse;
+    width:100%;
+    min-width:560px;
+    font-size:14px;
+  }
+  table.votes th{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--cyan);
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:1px solid var(--cyan-dim);
+  }
+  table.votes td{
+    padding:10px 12px;
+    border-bottom:1px solid rgba(79,195,232,0.15);
+    vertical-align:top;
+  }
+  table.votes tr.flagged td{background:rgba(232,162,79,0.08);}
+  .pill{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:2px;
+    display:inline-block;
+    letter-spacing:0.03em;
+  }
+  .pill.yea{background:rgba(79,195,232,0.16);color:var(--yea);border:1px solid var(--yea);}
+  .pill.nay{background:rgba(232,162,79,0.16);color:var(--nay);border:1px solid var(--nay);}
+  .pill.abs{background:rgba(122,140,163,0.16);color:var(--abs);border:1px solid var(--abs);}
+
+  /* --- rubric methodology box --- */
+  .rubric-box{
+    border:1px dashed var(--cyan-dim);
+    background:rgba(79,195,232,0.05);
+    padding:16px 20px;
+    margin:24px 0;
+  }
+  .rubric-kicker{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:8px;
+  }
+  .rubric-box p{
+    font-size:14px;
+    color:var(--paper-dim);
+    margin:0;
+  }
+
+  /* --- grade box --- */
+  .grade-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--cyan-dim);
+    border:1px solid var(--cyan-dim);
+    margin:28px 0;
+  }
+  .grade-panel{background:var(--panel);padding:22px 20px;}
+  .grade-panel .gp-kicker{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:12px;
+  }
+  .grade-panel .gp-row{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;}
+  .grade-letter{
+    font-family:var(--mono);
+    font-size:36px;
+    font-weight:600;
+    line-height:1;
+  }
+  .grade-letter.good{color:var(--yea);}
+  .grade-letter.bad{color:var(--nay);}
+  .grade-label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:3px 9px;
+    border-radius:2px;
+  }
+  .grade-label.good{background:rgba(79,195,232,0.16);color:var(--yea);border:1px solid var(--yea);}
+  .grade-label.bad{background:rgba(232,162,79,0.16);color:var(--nay);border:1px solid var(--nay);}
+  .grade-panel p{font-size:13.5px;color:var(--paper-dim);margin:0;max-width:none;}
+  @media (max-width:600px){.grade-box{grid-template-columns:1fr;}}
+
+  /* --- vote filter dropdown --- */
+  .vote-controls{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:24px 0 4px;
+    flex-wrap:wrap;
+  }
+  .vote-controls label{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--paper-dim);
+  }
+  select.vote-filter{
+    background:var(--panel);
+    color:var(--paper);
+    border:1px solid var(--cyan-dim);
+    font-family:var(--mono);
+    font-size:13.5px;
+    padding:8px 12px;
+    border-radius:2px;
+    cursor:pointer;
+  }
+  select.vote-filter:focus{outline:2px solid var(--cyan);outline-offset:1px;}
+  .vote-count{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--cyan);
+  }
+  tr.vote-row.is-hidden{display:none;}
+  .tag-donee{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--nay);
+  }
+  .tag-notchecked{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--abs);
+  }
+
+  /* --- plain-language callout --- */
+  .plain{
+    background:rgba(79,195,232,0.08);
+    border-left:3px solid var(--cyan);
+    padding:14px 18px;
+    margin:20px 0 28px;
+    font-size:16px;
+  }
+  .plain .plain-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* --- timeline strip --- */
+  .timeline{
+    display:flex;
+    overflow-x:auto;
+    gap:0;
+    margin:32px 0;
+    padding-bottom:8px;
+  }
+  .tl-item{
+    flex:0 0 auto;
+    min-width:150px;
+    padding:0 18px 0 0;
+    position:relative;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    top:8px; left:0; right:18px;
+    height:2px;
+    background:var(--cyan-dim);
+  }
+  .tl-item:last-child::before{display:none;}
+  .tl-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--cyan);
+    margin-bottom:10px;
+    position:relative;
+    z-index:1;
+  }
+  .tl-date{font-family:var(--mono);font-size:11.5px;color:var(--cyan);margin-bottom:4px;}
+  .tl-label{font-size:13px;color:var(--paper-dim);line-height:1.4;}
+
+  /* --- icon grid (4 applicants) --- */
+  .icon-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px,1fr));
+    gap:14px;
+    margin:28px 0;
+  }
+  .icon-card{
+    border:1px solid var(--cyan-dim);
+    background:var(--panel);
+    padding:18px;
+    cursor:pointer;
+    transition:border-color .15s;
+  }
+  .icon-card:hover, .icon-card:focus{border-color:var(--cyan);outline:none;}
+  .icon-card .icon-glyph{font-size:28px;line-height:1;margin-bottom:10px;}
+  .icon-card .icon-name{font-weight:600;font-size:15px;margin-bottom:6px;}
+  .icon-card .icon-status{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.04em;
+    padding:2px 8px;border-radius:2px;display:inline-block;margin-bottom:10px;
+  }
+  .icon-card .icon-status.ok{background:rgba(79,195,232,0.16);color:var(--yea);border:1px solid var(--yea);}
+  .icon-card .icon-status.no{background:rgba(232,162,79,0.16);color:var(--nay);border:1px solid var(--nay);}
+  .icon-card .icon-detail{
+    font-size:13.5px;color:var(--paper-dim);
+    max-height:0; overflow:hidden;
+    transition:max-height .2s ease;
+  }
+  .icon-card.open .icon-detail{max-height:200px;margin-top:4px;}
+  .icon-card .icon-hint{font-family:var(--mono);font-size:10.5px;color:var(--cyan);opacity:.8;}
+
+  /* --- vote gauge --- */
+  .gauge-wrap{margin:28px 0;}
+  .gauge-track{
+    position:relative;
+    height:40px;
+    background:var(--panel);
+    border:1px solid var(--cyan-dim);
+    overflow:visible;
+  }
+  .gauge-fill{
+    position:absolute; top:0; left:0; bottom:0;
+    background:var(--yea);
+    opacity:.55;
+    transition:width .25s ease;
+  }
+  .gauge-threshold{
+    position:absolute; top:-6px; bottom:-6px;
+    width:2px;
+    background:var(--paper);
+  }
+  .gauge-threshold::after{
+    content:"NEEDS 15";
+    position:absolute; top:-22px; left:50%;
+    transform:translateX(-50%);
+    font-family:var(--mono); font-size:10px; color:var(--paper);
+    white-space:nowrap;
+  }
+  .gauge-label{
+    font-family:var(--mono); font-size:13px; color:var(--cyan);
+    margin-top:28px; margin-bottom:8px;
+  }
+  .gauge-count{font-size:15px;color:var(--paper);}
+  .gauge-hint{font-size:12.5px;color:var(--paper-dim);margin-top:6px;}
+  .flip-btn{
+    font-family:var(--mono);
+    font-size:11px;
+    background:transparent;
+    border:1px solid var(--nay);
+    color:var(--nay);
+    padding:1px 7px;
+    border-radius:2px;
+    cursor:pointer;
+    margin-left:8px;
+  }
+  .flip-btn:hover{background:rgba(232,162,79,0.16);}
+  .flip-btn.flipped{border-color:var(--yea);color:var(--yea);}
+  .flip-btn.flipped:hover{background:rgba(79,195,232,0.16);}
+
+  /* --- diversion chart --- */
+  .diversion-chart{margin:32px 0;}
+  .div-bar-row{margin-bottom:26px;}
+  .div-bar-label{
+    font-family:var(--mono); font-size:12px; color:var(--paper-dim);
+    margin-bottom:8px;
+  }
+  .div-bar{
+    display:flex; height:44px; border:1px solid var(--cyan-dim); overflow:hidden;
+  }
+  .div-seg{
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11px; color:var(--navy-deep); font-weight:600;
+  }
+  .div-seg.county{background:var(--cyan);}
+  .div-seg.school{background:#7FD8A0;}
+  .div-seg.fire{background:#E8D24F;}
+  .div-seg.bond{background:var(--nay); color:var(--navy-deep);}
+  .div-legend{
+    display:flex; gap:16px; flex-wrap:wrap; margin-top:10px;
+    font-family:var(--mono); font-size:11px; color:var(--paper-dim);
+  }
+  .div-legend span{display:inline-flex; align-items:center; gap:5px;}
+  .div-legend .dot{width:9px;height:9px;display:inline-block;}
+
+  /* --- two-law icon comparison --- */
+  .compare-row{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:16px;
+    align-items:center;
+    margin:32px 0;
+  }
+  .compare-card{
+    border:1px solid var(--cyan-dim);
+    background:var(--panel);
+    padding:20px;
+    text-align:center;
+  }
+  .compare-card .cc-glyph{font-size:32px;margin-bottom:10px;}
+  .compare-card .cc-title{font-weight:600;font-size:15px;margin-bottom:6px;}
+  .compare-card .cc-desc{font-size:13px;color:var(--paper-dim);}
+  .compare-eq{
+    font-family:var(--mono);
+    font-size:22px;
+    color:var(--cyan);
+    text-align:center;
+  }
+  @media (max-width:600px){
+    .compare-row{grid-template-columns:1fr;}
+    .compare-eq{transform:rotate(90deg);}
+  }
+
+  /* --- chain node toggle --- */
+  .chain-node{cursor:pointer;}
+  .chain-node .meta{
+    max-height:0; overflow:hidden;
+    transition:max-height .2s ease;
+    margin-top:0;
+  }
+  .chain-node.open .meta{max-height:220px;margin-top:6px;}
+  .chain-node .tap-hint{
+    font-family:var(--mono);font-size:10.5px;color:var(--cyan);opacity:.75;
+  }
+
+  /* --- fix cards (what would make it better) --- */
+  .fix-section{
+    margin:28px 0;
+    border:1px solid var(--nay);
+    background:rgba(232,162,79,0.06);
+    padding:26px 24px 22px;
+  }
+  .fix-section .fix-kicker{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--nay);
+    margin-bottom:8px;
+  }
+  .fix-section h3{
+    font-size:22px;
+    margin:0 0 6px;
+    color:var(--paper);
+  }
+  .fix-section .fix-sub{
+    font-size:14.5px;
+    color:var(--paper-dim);
+    margin-bottom:22px;
+  }
+  .fix-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:16px;
+  }
+  .fix-card{
+    background:var(--panel);
+    border:1px solid var(--nay);
+    border-left:4px solid var(--nay);
+    padding:18px 18px 16px;
+  }
+  .fix-card .fix-num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--nay);
+    letter-spacing:0.05em;
+    margin-bottom:8px;
+  }
+  .fix-card .fix-title{
+    font-weight:700;
+    font-size:16.5px;
+    color:var(--paper);
+    margin-bottom:8px;
+    line-height:1.3;
+  }
+  .fix-card .fix-desc{
+    font-size:14px;
+    color:var(--paper-dim);
+    line-height:1.5;
+  }
+  .fix-card .fix-status{
+    display:inline-block;
+    margin-top:12px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    color:var(--nay);
+    background:rgba(232,162,79,0.14);
+    border:1px solid var(--nay);
+    padding:2px 8px;
+    border-radius:2px;
+  }
+
+  .src-dropdown ul{list-style:none;padding:0;margin:0;font-family:var(--mono);}
+  .src-dropdown ul li{margin-bottom:8px;font-size:11.5px;color:var(--paper-dim);line-height:1.5;}
+  .src-dropdown summary{padding:0 0 4px;}
+
+  .margin-note{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--cyan);
+    border:1px dashed var(--cyan-dim);
+    padding:14px 16px;
+    margin:24px 0;
+  }
+
+  /* --- cross-link card --- */
+  .crosslink{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    border:1px solid var(--cyan-dim);
+    background:var(--panel);
+    padding:22px;
+    margin:30px 0;
+    text-decoration:none;
+  }
+  .crosslink .glyph{
+    font-family:var(--mono);
+    font-size:22px;
+    color:var(--cyan);
+    line-height:1;
+    margin-top:2px;
+  }
+  .crosslink .ct-title{font-weight:600;font-size:16.5px;color:var(--paper);margin-bottom:4px;}
+  .crosslink .ct-desc{font-size:14px;color:var(--paper-dim);}
+  .crosslink:hover{border-color:var(--cyan);}
+
+  details{
+    margin:20px 0;
+    border:1px solid var(--cyan-dim);
+    background:var(--panel);
+    padding:0;
+  }
+  details summary{
+    cursor:pointer;
+    padding:14px 18px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    color:var(--cyan);
+    list-style:none;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:"▸ ";}
+  details[open] summary::before{content:"▾ ";}
+  details .details-body{padding:0 18px 18px;font-size:14.5px;color:var(--paper-dim);}
+  details .details-body ul{padding-left:20px;}
+
+  div.fd-oldfoot{
+    padding:48px 0 64px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--paper-dim);
+    border-top:1px solid var(--cyan-dim);
+  }
+  div.fd-oldfoot a{color:var(--cyan);}
+  div.fd-oldfoot .foot-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    margin-bottom:24px;
+  }
+  div.fd-oldfoot .foot-col{min-width:180px;}
+  div.fd-oldfoot .foot-col h4{
+    color:var(--paper);
+    font-family:var(--sans);
+    font-size:13px;
+    margin:0 0 8px;
+  }
+  div.fd-oldfoot .foot-col ul{list-style:none;padding:0;margin:0;}
+  div.fd-oldfoot .foot-col li{margin-bottom:6px;}
+
+  @media (max-width:640px){
+    header.masthead{padding:44px 0 32px;}
+    section{padding:40px 0;}
+  }
+</style>
+<link rel="stylesheet" href="fd-parts.css?v=5">
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="up-top"><div class="in"><span><a href="index.html">← All Follow the Deed cases</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span></div></div>
+
+
+<header class="masthead">
+  <div class="blueprint-bg"></div>
+  <div class="wrap">
+    <div class="case-tag"><span class="reg-mark"></span> FOLLOW THE DEED — CASE 07 · FD 700.01</div>
+    <h1 class="title">The School Trust's Share</h1>
+    <p class="dek">Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. The agreement was changed twice to lower that share: by a 2020 letter agreement, and by a unanimous Trust Lands board vote in 2024.</p>
+    <div class="pub-date">Posted Nov. 19, 2026 · Updated Nov. 19, 2026</div>
+    <div class="byline">
+      <span>The Weber County Hive</span>
+      <span>Source: Trust Lands Board memos, minutes and slides; Eagle Mountain City and RDA records; disclosures.utah.gov</span>
+    </div>
+  </div>
+</header>
+<section class="up-short"><h2>The short version</h2><ul>
+<li>Overland is a 3,800-home development on 1,196 acres of state school trust land in Eagle Mountain, built by Ivory Homes. Ivory pays the trust a percentage of each home's sale price.</li>
+<li>The contract's rate rose on a schedule: 4% until Sept. 30, 2020, then 6%, then 8% from July 2023.</li>
+<li>On March 21, 2024, the Trust Lands board voted unanimously to lower the rate through Dec. 31, 2027: 7% for mid-size lots and 6% for townhomes and small lots. Large lots stayed at 8%. On a $500,000 townhome, the trust gets $30,000 instead of $40,000.</li>
+<li>The board's June 2026 memo says the agreement was also amended by a June 29, 2020 letter agreement that lowered the payments. We did not find that letter agreement in any board packet we checked.</li>
+<li>In June 2026 the board let Ivory sell Overland's commercial land early. Eagle Mountain's records describe a 53-acre sale to a Kroger partner months before that vote. The land is now a $26.9 million sales-tax increment area for a Smith's Marketplace center.</li>
+</ul><p class="up-short-more"><a href="weber-hive-ivory-overland-plain.html">Read the plain-words version →</a></p></section>
+<div class="up-ww"><div class="up-where"><div class="up-where-h"><div class="up-lbl">WHERE</div><div class="pl">Utah County · Eagle Mountain · Overland (north of Mid Valley Road, east of Pony Express Parkway) · Statewide (Trust Lands Administration)</div></div>
+<iframe title="Map of Eagle Mountain, Utah" src="https://www.openstreetmap.org/export/embed.html?bbox=-112.06%2C40.27%2C-111.92%2C40.37&amp;layer=mapnik" style="width:100%;height:320px;border:1px solid #c8dbe8;border-radius:8px;margin:10px 0" loading="lazy"></iframe>
+<div class="up-who"><div class="up-who-h">WHO</div><ul>
+<li><b>Trust Lands Administration (SITLA)</b> — State agency that manages school trust land; party to the Overland agreement (DEVL 1074)</li>
+<li><b>Ivory Homes / Ivory Development</b> — Developer and builder at Overland; pays the trust a share of each sale. Also in <a href="weber-hive-ivory-lost-creek.html">Case 02</a></li>
+<li><b>Bryan Harris</b> — Trust Lands board member; moved to approve the 2024 rate change; voted yes in 2026</li>
+<li><b>Mike Mower</b> — Trust Lands board member; commented on the 2024 item; voted yes in 2026. Also in <a href="weber-hive-philo-wasatch-highlands.html">Case 01</a></li>
+<li><b>Chris Gamvroulas</b> — President, Ivory Development; listed as attending the June 18, 2026 board meeting. Also in <a href="weber-hive-ivory-lost-creek.html">Case 02</a></li>
+<li><b>Terra Smith's Eagle Mountain, LLC</b> — Party to Eagle Mountain's Mid-Valley CRA participation agreement for the commercial land</li>
+<li><b>Clark Ivory</b> — Ivory Homes CEO; confirmed to the Utah Housing Corporation board in 2026</li>
+</ul></div></div></div>
+
+<div class="wrap"><div class="note" style="background:#eef5fa;border-left:4px solid #1f7fae;padding:12px 16px;margin:18px 0;color:#14213d"><b>How this file started:</b> a tip came in on Nov. 13, 2026, asking about Ivory Homes' Trust Lands agreement at Overland and other Ivory ties. The tipster's name is not published. Everything below was checked against the board's own memos, minutes and slides, Eagle Mountain's records and state campaign disclosures. Claims in the tip that we could not confirm are not on this page; they are listed on the <a href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">tips we checked</a> page.</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">00 — THE DEAL</div>
+    <h2>School trust land, an Ivory development</h2>
+    <p class="lede">Utah received trust land at statehood to support public schools and other institutions. The Trust Lands Administration earns money from that land, and the money goes into permanent endowments.</p>
+    <div class="plain"><span class="plain-label">In plain English</span>The state owns this land for schoolkids. Ivory builds and sells homes on it, and pays the school trust a cut of each sale.</div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">3,800</div><div class="lbl">homes planned (board slides)</div></div>
+      <div class="stat"><div class="num">1,196</div><div class="lbl">acres: 940 residential, 119 commercial, 137 parks and schools</div></div>
+      <div class="stat"><div class="num">$11.7M+</div><div class="lbl">paid to the trust from 545 sales through Feb. 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">01 — THE RATE</div>
+    <h2>What the trust gets from each home</h2>
+    <p class="lede">The contract sets the trust's share on a schedule that rises over time. The March 21, 2024 board memo's rate table (Figure C) shows the rates in effect.</p>
+    <div class="plain"><span class="plain-label">In plain English</span>The cut was supposed to keep going up. In 2024 the board lowered it for smaller homes until the end of 2027.</div>
+    <div style="margin:18px 0">
+      <div style="font-weight:700;margin-bottom:8px;font-size:20px">Share of each sale paid to the school trust</div>
+      <div style="display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;font-size:19px">
+        <div>Until Sept. 30, 2020</div><div><span style="display:inline-block;height:30px;width:33%;background:#4FC3E8;vertical-align:middle"></span> <b>4%</b></div>
+        <div>Oct. 2020 – June 2023</div><div><span style="display:inline-block;height:30px;width:50%;background:#4FC3E8;vertical-align:middle"></span> <b>6%</b></div>
+        <div>From July 2023</div><div><span style="display:inline-block;height:30px;width:67%;background:#4FC3E8;vertical-align:middle"></span> <b>8%</b></div>
+        <div>2024–2027, large lots</div><div><span style="display:inline-block;height:30px;width:67%;background:#E8A94F;vertical-align:middle"></span> <b>8%</b></div>
+        <div>2024–2027, mid-size lots</div><div><span style="display:inline-block;height:30px;width:58%;background:#E8A94F;vertical-align:middle"></span> <b>7%</b></div>
+        <div>2024–2027, townhomes</div><div><span style="display:inline-block;height:30px;width:50%;background:#E8A94F;vertical-align:middle"></span> <b>6%</b></div>
+        <div>Later years (unchanged)</div><div><span style="display:inline-block;height:30px;width:100%;background:#4FC3E8;vertical-align:middle"></span> <b>10%, then 12%</b></div>
+      </div>
+      <p style="font-size:15px;margin-top:8px">Source: Trust Lands Board, March 21, 2024 memo, item 9e, Figure C (read on rendered pages). Large lots are 7,000 sq ft and up; mid-size 5,500–6,999 sq ft; townhomes and small lots under 5,500 sq ft.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">$40,000</div><div class="lbl">to the trust on a $500,000 townhome at 8%</div></div>
+      <div class="stat"><div class="num">$30,000</div><div class="lbl">at 6%, after the 2024 vote</div></div>
+    </div>
+    <p>The 2024 memo gives no estimate of how much less the school trust would receive under the new rates.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">02 — TWO CHANGES</div>
+    <h2>A 2020 letter agreement and a 2024 vote</h2>
+    <p class="lede">The June 18, 2026 board memo says the agreement "was amended on June 29, 2020, by letter agreement and again on April 1, 2024," and that both adjusted the trust's percentage payments downward "in response to market forces."</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2017</div><div class="tl-label">Eagle Mountain, SITLA and Ivory sign the amended Overland master development agreement</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">6/29/2020</div><div class="tl-label">Letter agreement lowers payments (not found in board packets)</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">3/21/2024</div><div class="tl-label">Board votes unanimously for 8/7/6% rates, effective April 1, 2024</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Feb.–Mar. 2026</div><div class="tl-label">Eagle Mountain records describe a 53-acre commercial sale to a Kroger partner</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">6/18/2026</div><div class="tl-label">Board lets Ivory sell commercial land early, 50–80% to the trust</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">8/18/2026</div><div class="tl-label">Eagle Mountain adopts the Mid-Valley CRA for the Smith's center</div></div>
+    </div>
+    <p>The 2024 change went to the board in public, with an agenda, a memo, slides and a recorded vote. We did not find the June 2020 letter agreement in any board packet we checked. The records we have don't say whether it went to the board.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">03 — THE WORD "AFFORDABLE"</div>
+    <h2>What the memo means by "affordable"</h2>
+    <p class="lede">The 2024 memo says the lower rates would help Ivory offer more affordable townhomes and smaller homes. A footnote defines the word.</p>
+    <div class="plain"><span class="plain-label">In plain English</span>"Affordable" here just means "cheaper." It is not the kind of affordable housing that has income limits or price caps.</div>
+    <ul>
+      <li>The footnote says "affordable" means only "less expensive," and does not refer to the "Affordable" housing term in federal, state and local rules.</li>
+      <li>Other reasons given: Eagle Mountain's impact fees don't drop for smaller lots, which the memo says "appears to penalize townhomes," and smaller lots were expected to sell better with high mortgage rates.</li>
+      <li>The agreement gives Ivory a credit for culinary water, taken off the sale price before the trust's share is figured.</li>
+      <li>The memo lists "Staff Conflicts of Interest: None."</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">04 — THE VOTES</div>
+    <h2>Who voted, and how</h2>
+    <p class="lede">Both board votes were unanimous and held in public meetings.</p>
+    <div class="chain">
+      <div class="chain-node" tabindex="0" role="button"><div class="label">March 21, 2024</div><div class="name">Item 9e, Overland amendment <span class="tap-hint">(tap)</span></div><div class="meta">Bryan Harris moved to approve; Vice-chair Peterson seconded. The minutes say the vote "was unanimous in the affirmative." Mike Mower commented on the item.</div></div>
+      <div class="chain-connector"></div>
+      <div class="chain-node" tabindex="0" role="button"><div class="label">June 18, 2026</div><div class="name">Early sale of commercial land <span class="tap-hint">(tap)</span></div><div class="meta">Yes: Harris, Nelson, Mower, Baza, Tarbet and Simons. Tiffany James excused. No recusals recorded. Ivory's Analise Wilson, Chris Gamvroulas and Brad Mackey listed as attending. No public comment.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">05 — THE COMMERCIAL LAND</div>
+    <h2>From trust land to a sales-tax increment area</h2>
+    <p class="lede">The 53 acres are planned for a shopping center anchored by a Smith's Marketplace.</p>
+    <div class="plain"><span class="plain-label">In plain English</span>The commercial land was sold, and the city agreed to use the new sales tax from the shopping center to help pay for its roads and other costs.</div>
+    <ul>
+      <li><b>A timing question for readers:</b> Eagle Mountain's notice for a March 3, 2026 hearing says "Ivory and SITLA have sold a 53 acre parcel within the commercial area of the development to a commercial developer working with Kroger." The city's Feb. 10, 2026 planning commission minutes say the same. The trust board approved early commercial sales on June 18, 2026, for a 53.17-acre parcel. The records we have don't say whether the February sale was a contract waiting on board approval.</li>
+      <li><b>The CRA:</b> on Aug. 18, 2026, Eagle Mountain and its Redevelopment Agency adopted the Mid-Valley Community Reinvestment Area. The hearing notice requests <b>$26,908,357</b> in sales tax increment ($15,751,273 in today's dollars), with Eagle Mountain City as the only taxing entity listed: 89.5% for redevelopment, 10% for the CRA housing requirement, 0.5% for administration.</li>
+      <li>One council agenda item that night was titled as an agreement for "Incremental Property Taxes." The notice itself lists sales tax only.</li>
+      <li>The RDA board approved the participation agreement with Terra Smith's Eagle Mountain, LLC; Board Member Wood voted no. The council also approved the 5th amendment to the Overland master development agreement.</li>
+    </ul>
+    <div class="stat-row">
+      <div class="stat"><div class="num">$26.9M</div><div class="lbl">sales tax increment requested (nominal)</div></div>
+      <div class="stat"><div class="num">$15.8M</div><div class="lbl">same, in today's dollars (4% discount)</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">06 — THE MONEY ON RECORD</div>
+    <h2>Ivory companies' political contributions, 2023–2026</h2>
+    <p class="lede">Trust Lands board members are appointed, not elected, so none of this money went to them. This shows what was given and when. It does not show that any donation was tied to any vote.</p>
+    <ul>
+      <li><b>2023:</b> Adams Leadership PAC $5,000; Utah Republican Senate Campaign Committee $5,000; House Speaker Leadership PAC $3,500; Utah House Republican Election Committee $3,250; Northern Utah Legislative PAC $2,500; Sen. Kirk Cullimore $1,000; Sen. Lincoln Fillmore $500</li>
+      <li><b>2024:</b> Derek Brown $10,000 (Feb. 2); House Speaker Leadership PAC $5,000; Gov. Spencer Cox $2,500 (June 3); Adams Leadership PAC, Central Utah GOP House PAC and Utah House Republican Election Committee $2,500 each; Sen. Ann Millner $1,000 (March 22); Sen. Brady Brammer and Carol Moss $500 each</li>
+      <li><b>2025:</b> House Speaker Leadership PAC $3,500; Utah Republican Senate Campaign Committee $2,500</li>
+      <li><b>2026:</b> Gov. Spencer Cox $5,000 (June 4); House Speaker Leadership PAC $3,500; Adams Leadership PAC $3,500; Reps. James Dunnigan, Stephen Whyte and Chris McConnehey $500 each; Casey Saxton $250</li>
+      <li><b>Personal:</b> Ellis R. Ivory gave Gov. Cox $10,000 (Dec. 10, 2024). No personal contributions from Clark Ivory were found for 2023–2026.</li>
+    </ul>
+    <p style="font-size:15px">Source: disclosures.utah.gov contribution search for "Ivory," 2023–2026, read Nov. 19, 2026. Small contributions to home builder association PACs are not listed.</p>
+  </div>
+</section>
+
+<div class="wrap"><section class="up-ask"><h2>Questions to ask, and to whom</h2><ul>
+<li><b>Ask: Trust Lands Administration (trustlands.utah.gov; board meetings are public)</b> — Where is the June 29, 2020 Overland letter agreement, and did it go to the board?</li>
+<li><b>Ask: Trust Lands Administration</b> — How much less has the school trust received because of the 2020 and 2024 rate changes?</li>
+<li><b>Ask: Trust Lands Administration</b> — Will the 6% and 7% rates end on Dec. 31, 2027 as written, or is another change planned?</li>
+<li><b>Ask: Eagle Mountain City Recorder (eaglemountain.gov)</b> — Which tax does the Mid-Valley CRA use, sales tax, property tax or both? Where can residents read the full project area plan and budget?</li>
+<li><b>Ask: Your state legislators (find yours at le.utah.gov)</b> — Who reviews changes to Trust Lands development deals when the school trust's share goes down?</li>
+</ul></section>
+<section class="fd-updates"><h2>Updates since this was posted</h2><ul><li><b>Nov. 19, 2026</b> First posted.</li></ul></section>
+<section class="up-connect"><h2>Connecting stories</h2><ul>
+<li><a href="weber-hive-philo-wasatch-highlands.html">Follow the Deed Case 01: The Chain Behind Wasatch Highlands</a><span>Another Trust Lands development deal (DEVL 1297); Mike Mower also appears there.</span></li>
+<li><a href="weber-hive-ivory-lost-creek.html">Follow the Deed Case 02: The Backstop That Became a Bypass</a><span>Ivory Development's Lost Creek filing in Summit County, with Chris Gamvroulas speaking for the project.</span></li>
+<li><a href="https://weber-county-hive.github.io/Bill-Tracker/weber-hive-sb258.html">Bill Tracker: S.B. 258</a><span>The preliminary-municipality law; a repeal draft was recommended Nov. 18, 2026.</span></li>
+</ul></section>
+
+</div>
+<div class="fd-oldfoot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <details class="src-dropdown">
+          <summary>Sources (10 — tap to expand)</summary>
+          <ul style="margin-top:10px;">
+            <li><a href="https://www.utah.gov/pmn/files/1098477.pdf" target="_blank" rel="noopener">Trust Lands Board, March 21, 2024 agenda packet, item 9e memo</a> (pages 29–33, read on rendered pages)</li>
+            <li><a href="https://www.utah.gov/pmn/files/1113181.pdf" target="_blank" rel="noopener">Trust Lands Board, March 21, 2024 minutes</a></li>
+            <li><a href="https://www.utah.gov/pmn/files/1103167.pdf" target="_blank" rel="noopener">Trust Lands, Overland presentation slides, March 2024</a></li>
+            <li><a href="https://www.utah.gov/pmn/files/1451765.pdf" target="_blank" rel="noopener">Trust Lands Board, June 18, 2026 agenda packet, Overland memo</a> (pages 58–61, read on rendered pages)</li>
+            <li><a href="https://www.utah.gov/pmn/files/1478209.pdf" target="_blank" rel="noopener">Trust Lands Board, June 18, 2026 minutes</a></li>
+            <li><a href="https://www.utah.gov/pmn/files/1392735.pdf" target="_blank" rel="noopener">Eagle Mountain City, Notice of Public Hearings, March 3, 2026</a></li>
+            <li><a href="https://www.utah.gov/pmn/sitemap/notice/1096513.html" target="_blank" rel="noopener">Eagle Mountain RDA, Mid-Valley CRA hearing notice, posted July 17, 2026</a></li>
+            <li><a href="https://www.utah.gov/pmn/sitemap/notice/1101805.html" target="_blank" rel="noopener">Eagle Mountain City Council, Aug. 18, 2026 agenda</a></li>
+            <li><a href="https://disclosures.utah.gov" target="_blank" rel="noopener">disclosures.utah.gov</a>, contribution search "Ivory," 2023–2026, read Nov. 19, 2026</li>
+            <li><a href="https://le.utah.gov/Session/ExtraordinarySessions/11thEXSESS26Journal.pdf" target="_blank" rel="noopener">Utah Senate Journal, 2026 (Utah Housing Corporation confirmations)</a></li>
+          </ul>
+        </details>
+      </div>
+      <div class="foot-col">
+        <h4>Related</h4>
+        <ul>
+          <li><a href="weber-hive-philo-wasatch-highlands.html">Follow the Deed: Wasatch Highlands</a></li>
+          <li><a href="weber-hive-ivory-lost-creek.html">Follow the Deed: Lost Creek</a></li>
+          <li><a href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a></li>
+          <li><a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Master index</a></li>
+        </ul>
+      </div>
+    </div>
+    <p>The Weber County Hive — accountability journalism for Weber County, Utah. We report the filings. You decide what they mean.</p>
+  </div>
+</div>
+
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<footer class="up-foot"><div class="in"><div id="up-shelf"></div></div></footer><script src="followthedeed-data.js?v=6"></script><script src="fd-shelf.js?v=6"></script>
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent · Accountability · Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Follow the Deed shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+</body>
+</html>

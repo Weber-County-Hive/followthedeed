@@ -1,6 +1,6 @@
 // Follow the Deed — case file data
 // Add a new case by adding one object to this array. No other file needs to change.
-// shelf: "100" Statewide, "200" Weber County, "300" Davis County, "400" Wasatch County, "500" Summit County, "600" Box Elder County
+// shelf: "100" Statewide, "200" Weber County, "300" Davis County, "400" Wasatch County, "500" Summit County, "600" Box Elder County, "700" Utah County
 // callNumber: printed at the bottom of every page (FD = Follow the Deed). plain: the plain-words companion page.
 const FOLLOWTHEDEED_CASES = [
   {
@@ -86,5 +86,19 @@ const FOLLOWTHEDEED_CASES = [
     dateUpdated: "2026-10-28",
     summary: "At Osprey Ranch in Eden, unsold lots held by the John Lewis and Shane Dunleavy development company carry about $550,000 in property taxes listed as unpaid, most since 2023. Back taxes get paid when a lot sells, and the lots the developers still held in 2026 dropped 13 to 32 percent in value while other owners' lots held steady.",
     tags: ["Osprey Ranch", "John Lewis", "Shane Dunleavy", "Lewis Group Holdings", "Edenview", "delinquent taxes", "property values", "Eden", "Wolf Creek", "Weber Basin"]
+    },
+  {
+    id: "ivory-overland",
+    shelf: "700",
+    callNumber: "FD 700.01",
+    title: "The School Trust's Share",
+    file: "weber-hive-ivory-overland.html",
+    plain: "weber-hive-ivory-overland-plain.html",
+    caseNumber: "07",
+    county: "Utah",
+    dateAdded: "2026-11-19",
+    dateUpdated: "2026-11-19",
+    summary: "Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. A 2020 letter agreement and a unanimous 2024 Trust Lands board vote lowered that share. In 2026 the board let Ivory sell the commercial land early, and Eagle Mountain approved up to $26.9 million in sales tax increment for the shopping center there.",
+    tags: ["Overland", "Ivory Homes", "Trust Lands", "SITLA", "school trust", "Eagle Mountain", "Mid-Valley CRA", "Smith's", "Gamvroulas", "Mower", "Harris"]
   }
 ];
