@@ -98,7 +98,7 @@ const FOLLOWTHEDEED_CASES = [
     county: "Utah",
     dateAdded: "2026-11-19",
     dateUpdated: "2026-11-19",
-    summary: "Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. A 2020 letter agreement and a unanimous 2024 Trust Lands board vote lowered that share. In 2026 the board let Ivory sell the commercial land early, and Eagle Mountain approved up to $26.9 million in sales tax increment for the shopping center there.",
+    summary: "Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. A 2020 letter agreement and a unanimous 2024 Trust Lands board vote lowered that share. In 2026 the board let Ivory sell the commercial land early, and Eagle Mountain set up a sales tax increment area for the shopping center there; the hearing notice requested up to $26.9 million.",
     tags: ["Overland", "Ivory Homes", "Trust Lands", "SITLA", "school trust", "Eagle Mountain", "Mid-Valley CRA", "Smith's", "Gamvroulas", "Mower", "Harris"]
   }
 ];
