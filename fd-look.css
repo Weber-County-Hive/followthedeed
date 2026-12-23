@@ -1,0 +1,57 @@
+/* FOLLOW THE DEED LOOK (Dec. 22, 2026): white page, navy text, the same fonts as the other Hive pages, bigger type and charts.
+   Load after fd-parts.css. Change it here and every page that loads it follows. */
+:root{--navy:#FFFFFF;--navy-deep:#F2F5FA;--panel:#FAF6EC;--cyan:#1B4F9C;--cyan-dim:rgba(20,33,61,.2);--paper:#14213D;--paper-dim:#2A3650;--amber:#8A6A1F;--rust:#8A6A1F;
+ --head:'Playfair Display',Georgia,serif;--sans:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:118%}
+body{background:#fff!important;color:#14213D!important;font-family:var(--sans)!important}
+.wrap,.pl-wrap,.up-short,.up-ww,.up-tools,.up-foot .in,.up-top .in{max-width:1000px!important}
+h1,h2,h3,h1.title,.pl-head h1,h2.section-head,.up-short h2,.up-ask h2,.up-connect h2,.up-sources h2,.fd-updates h2,.up-where-h .pl{font-family:var(--head)!important}
+h2,h2.section-head,.up-short h2,.up-ask h2,.up-connect h2,.up-sources h2,.fd-updates h2{font-size:clamp(27px,3.4vw,34px)!important;line-height:1.2;color:#14213D!important}
+h3{font-size:clamp(22px,2.6vw,26px)!important;line-height:1.25;color:#1B4F9C}
+p,li,ul,ol,td,.mt-text,.callout,.caution-box,.grade-row,.who-back,.up-short li,.up-who li,.up-ask li,.up-connect li,.fd-updates li,.up-short-more{font-size:20px!important;line-height:1.55}
+p{max-width:none;color:#2A3650}
+a{color:#1B4F9C}
+.net-table td,.fix-table td,.plain-table td,.up-connect li span,details.sources-toggle li,.chart-note{font-size:18px!important}
+.repo-tag,.pub-date,.up-lbl,.up-who-h,.who-hint,.mt-date,.grade-label,.label,.qw-label,.attrib,.pl-eyebrow,.net-table th,.fix-table th,.plain-table th,.ec-node,details summary,.chart-title{font-size:16.5px!important}
+/* header */
+header.masthead,.pl-head{background:#14213D!important;color:#fff;border-bottom:5px solid #A9822F!important;padding:52px 0 40px}
+.pl-head{padding:52px 20px 40px!important}
+.blueprint-bg{display:none}
+header.masthead h1.title,.pl-head h1{color:#fff!important;font-size:clamp(36px,5.6vw,58px)!important;font-weight:800;line-height:1.1;max-width:none}
+header.masthead p.dek,.pl-sub{color:#E9E4D4!important;font-size:21px!important;max-width:none}
+header.masthead .repo-tag,header.masthead .pub-date,.pl-head .pl-eyebrow,.pl-head .pub-date{color:#F0C75E!important}
+.up-top{background:#14213D;font-size:15px;border-bottom:1px solid rgba(217,180,90,.35)}
+/* boxes */
+.start-here,.up-short{background:#FAF6EC!important;border-left:6px solid #A9822F!important;border-radius:6px}
+.up-short li,.up-ask li,.fd-updates li,.up-who li,.up-connect li span{color:#2A3650!important}
+.up-short-more a,.up-ask li b,.fd-updates li b{color:#8A6A1F!important}
+.up-where{border-color:#14213D;background:#fff}.up-where-h{background:#14213D}.up-where-h .pl{color:#fff;font-size:25px}.up-where-h .up-lbl{color:#F0C75E}
+.up-who{border-color:#A9822F;background:#fff}.up-who-h{background:#FAF6EC;color:#6F5415;border-color:#A9822F}.up-who li{border-color:rgba(20,33,61,.15)}.up-who li b{color:#14213D!important}
+.up-connect li{background:#fff;border-color:rgba(20,33,61,.2);border-left-color:#A9822F}.up-connect li a{color:#1B4F9C!important}
+.net-table th,.fix-table th,.plain-table th{background:#14213D!important;color:#fff!important}
+.net-table td{background:#fff}.net-table,.fix-table{table-layout:auto}
+.fix-table tr td:first-child{background:#F2F5FA;border-right-color:#A9822F}.fix-table tr td:last-child{border-left-color:#2E7D4F}
+.caution-box{background:#FAF6EC;border-color:#A9822F}
+.ec-node{background:#EAF1FB;font-size:17px!important}
+.grade-card-badge{color:#fff!important;background:#14213D!important;font-size:18px!important}.grade-card-topic,.who-name{font-size:22px!important}
+.who-grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.who-card{height:300px}.who-back{font-size:18.5px!important;justify-content:flex-start!important}
+.pl-full{background:#FAF6EC;border-color:#A9822F}.pl-btn{background:#14213D!important;color:#fff!important}
+body>div[style*="0d0b0a"]{background:#14213D!important;border-color:rgba(217,180,90,.35)!important;color:#E9E4D4!important;font-size:16px!important}
+/* charts: wide, with big words */
+.chart-box{background:#fff!important;border:2px solid #14213D!important;border-radius:12px;padding:26px 28px!important;margin:26px 0!important}
+.chart-title{font:800 clamp(25px,3vw,32px)/1.2 var(--head)!important;color:#14213D!important;letter-spacing:0!important;margin-bottom:20px!important;text-align:center}
+.chart-note{font-style:normal!important;text-align:center;margin-top:18px!important;color:#2A3650!important}
+.cx{display:grid;gap:0;justify-items:center}
+.cx-b{width:100%;box-sizing:border-box;border:3px solid #14213D;border-radius:12px;padding:18px 20px;text-align:center;background:#F2F5FA;font-size:21px;line-height:1.35;color:#2A3650}
+.cx-b b{display:block;font:800 clamp(25px,3vw,31px)/1.2 var(--head);color:#14213D;margin-bottom:4px}
+.cx-b.g{background:#FAF6EC;border-color:#A9822F}.cx-b.n{background:#14213D;color:#E9E4D4}.cx-b.n b{color:#fff}.cx-b.d{border-style:dashed}
+.cx-a{font-size:21px;font-weight:700;color:#8A6A1F;text-align:center;padding:9px 0;line-height:1.2}.cx-a:after{content:"\2193";display:block;font-size:32px;line-height:1;color:#14213D}
+.cx-a.l:after{content:""}
+.cx-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;align-items:stretch}.cx-2>.cx-b{height:100%}
+.cx-n{font-size:21px;line-height:1.45;color:#14213D;margin-top:20px;padding-top:16px;border-top:2px solid rgba(20,33,61,.15);text-align:center}
+.cx-d{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:34px;align-items:center}
+.cx-d svg{width:100%;height:auto}.cx-k{display:grid;gap:20px;font-size:21px;line-height:1.35;color:#2A3650}
+.cx-k div{border-left:14px solid;padding-left:16px}.cx-k b{display:block;font:800 clamp(25px,3vw,31px)/1.2 var(--head);color:#14213D}
+@media(max-width:700px){.cx-2,.cx-d{grid-template-columns:1fr}.chart-box{padding:20px 14px!important}.net-table,.fix-table,.plain-table{display:block;overflow-x:auto}.cx-d svg{max-width:330px;margin:0 auto;display:block}}
+#hive-media{max-width:1000px;margin:0 auto;padding:0 12px;box-sizing:border-box}
+.who-card{height:250px}.grade-card-topic{flex:1;text-align:left}
