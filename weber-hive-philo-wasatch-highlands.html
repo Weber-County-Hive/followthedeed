@@ -7,7 +7,7 @@
 <meta name="description" content="Four layers of LLCs, a Delaware dead end, and a Governor's-office seat on the board that signs off on a SITLA land deal in Wasatch County.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0B2545;
@@ -294,9 +294,11 @@
   footer a:hover{color:var(--cyan);}
 </style>
 <link rel="stylesheet" href="fd-parts.css?v=5">
+<link rel="stylesheet" href="fd-look.css">
+<link rel="stylesheet" href="hive-look.css">
 </head>
 <body>
-<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="hive-bee-mark.png" alt="Weber County Hive bee mark"><span><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span></span></a></div>
 <div class="up-top"><div class="in"><span><a href="index.html">← All Follow the Deed cases</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span></div></div>
 
 
@@ -580,7 +582,7 @@
 </main>
 
 <footer class="up-foot"><div class="in"><div id="up-shelf"></div></div></footer><script src="followthedeed-data.js?v=5"></script><script src="fd-shelf.js?v=5"></script>
-<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent · Accountability · Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Follow the Deed shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+<div class="hb-foot"><img src="hive-bee-mark.png" alt=""><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span><span class="hb-tag">Local roots &middot; Statewide reporting &middot; Public records &middot; You decide</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-follow"><b>Follow the Hive:</b> <a href="https://webercountyhive.substack.com/subscribe">Subscribe free on Substack</a> · <a href="https://www.youtube.com/@WeberCountyHive">YouTube @WeberCountyHive</a> · <a href="https://www.instagram.com/uthivepolitics/">Instagram @uthivepolitics</a> · <a href="https://www.facebook.com/1143312335530461">Facebook: Weber County Hive</a> · <a href="https://www.tiktok.com/@webercountyhive">TikTok @webercountyhive</a> · <a href="https://bsky.app/profile/webercountyhive.bsky.social">Bluesky</a></p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Follow the Deed shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
 
 
 <script>
@@ -632,7 +634,7 @@
     });
     svg += `<text x="${nodes[nodes.length-1].x+boxW/2}" y="${y+boxH+24}" fill="#F2B134" font-size="11" text-anchor="middle">↳ named individual: Chad Staheli, manager (OpenCorporates)</text>`;
     svg += `</svg>`;
-    document.getElementById('diagram').innerHTML = svg;
+    document.getElementById('diagram').innerHTML = '<div class="chart-box" style="border:0!important;padding:0!important;margin:0!important"><div class="cx"><div class="cx-b"><b>SITLA</b>State agency</div><div class="cx-a"></div><div class="cx-b"><b>Mountain Venture Studios</b>Public-facing name</div><div class="cx-a"></div><div class="cx-b"><b>Philo Development Group, LLC</b>Utah · formed 11/2022</div><div class="cx-a"></div><div class="cx-b"><b>Philo Venture Management, LLC</b>Delaware</div><div class="cx-a"></div><div class="cx-b g"><b>Philo Venture Partners, LLC</b>Delaware · no managers listed<br>Named individual: Chad Staheli, manager (OpenCorporates)</div></div></div>';
   })();
 </script>
 
