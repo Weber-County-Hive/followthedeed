@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Froerers and the Kiers | Follow the Deed | Utah Hive Politics</title>
+<meta name="description" content="Weber County Commissioner Gage Froerer and the Kier family of Ogden owned a land company together for years. What state and county records show.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545; --navy-deep:#081b34; --panel:#102d54;
+    --cyan:#4FC3E8; --cyan-dim: rgba(79,195,232,0.35);
+    --paper:#EDF2F7; --paper-dim:#B9C7D6;
+    --amber:#E8A94F; --rust:#E8704F;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--navy);color:var(--paper);font-family:var(--sans);line-height:1.6;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+  a{color:var(--cyan);}
+
+  .blueprint-bg{
+    background-image:linear-gradient(var(--cyan-dim) 1px, transparent 1px),linear-gradient(90deg, var(--cyan-dim) 1px, transparent 1px);
+    background-size:32px 32px;background-color:var(--navy-deep);opacity:0.18;position:absolute;inset:0;pointer-events:none;
+  }
+  header.masthead{position:relative;padding:52px 0 36px;border-bottom:1px solid var(--cyan-dim);overflow:hidden;}
+  .repo-tag{font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;color:var(--cyan);margin-bottom:16px;}
+  h1.title{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.14;margin:0 0 14px;max-width:22ch;position:relative;}
+  p.dek{font-size:17px;color:var(--paper-dim);max-width:64ch;margin:0;position:relative;}
+
+  section{padding:36px 0;border-bottom:1px solid var(--cyan-dim);}
+  h2{font-family:var(--sans);font-size:1.35rem;font-weight:700;margin:0 0 14px;color:var(--paper);}
+  h3{font-family:var(--sans);font-size:1.05rem;font-weight:700;margin:22px 0 8px;color:var(--cyan);}
+  p{margin:0 0 14px;max-width:74ch;color:var(--paper-dim);font-size:15.5px;}
+  p b{color:var(--paper);}
+
+  .start-here{background:var(--panel);border-left:3px solid var(--cyan);padding:18px 22px;}
+  .start-here h2{color:var(--cyan);font-size:1.1rem;}
+  .start-here p:last-child{margin-bottom:0;}
+
+  .who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px;}
+  .who-card{perspective:800px;height:190px;cursor:pointer;}
+  .who-face{
+    position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--cyan-dim);
+    border-radius:2px;padding:16px;display:flex;flex-direction:column;justify-content:center;
+    transition:transform 0.5s;overflow:auto;
+  }
+  .who-card{position:relative;transform-style:preserve-3d;}
+  .who-front{background:var(--panel);}
+  .who-name{font-family:var(--sans);font-weight:700;font-size:1.05rem;color:var(--paper);display:block;margin-bottom:6px;}
+  .who-hint{font-family:var(--mono);font-size:0.72rem;color:var(--cyan);}
+  .who-back{background:var(--navy-deep);color:var(--paper-dim);font-size:0.86rem;line-height:1.45;transform:rotateY(180deg);}
+  .who-card.flipped .who-front{transform:rotateY(180deg);}
+  .who-card.flipped .who-back{transform:rotateY(0deg);}
+
+  .entity-chain{background:var(--panel);border:1px solid var(--cyan-dim);padding:20px;margin:16px 0;}
+  .ec-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .ec-node{font-family:var(--mono);font-size:12.5px;background:rgba(79,195,232,0.12);border:1px solid var(--cyan);color:var(--cyan);padding:6px 12px;border-radius:2px;}
+  .ec-arrow{color:var(--paper-dim);font-size:14px;}
+
+  .mini-timeline{position:relative;margin:16px 0 4px;padding-left:20px;border-left:2px solid var(--cyan-dim);}
+  .mt-item{position:relative;padding-bottom:16px;}
+  .mt-item:last-child{padding-bottom:0;}
+  .mt-dot{position:absolute;left:-25px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--cyan);}
+  .mt-date{font-family:var(--mono);font-weight:700;font-size:0.82rem;color:var(--amber);display:block;margin-bottom:2px;}
+  .mt-text{font-size:0.92rem;color:var(--paper-dim);}
+
+  .callout{background:var(--navy-deep);border-left:4px solid var(--amber);padding:16px 20px;margin:14px 0;font-size:0.92rem;}
+  .callout b{color:var(--amber);}
+  .callout-quote{background:var(--navy-deep);border-left:4px solid var(--rust);padding:18px 22px;margin:14px 0;font-size:1.02rem;font-style:italic;color:var(--paper);}
+  .callout-quote .attrib{display:block;margin-top:10px;font-family:var(--mono);font-size:0.75rem;font-style:normal;color:var(--rust);}
+
+  .caution-box{background:rgba(232,112,79,0.08);border:1px solid var(--rust);padding:14px 18px;margin:14px 0;font-size:0.88rem;color:var(--paper-dim);}
+  .caution-box .label{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.05em;color:var(--rust);display:block;margin-bottom:6px;font-weight:700;}
+
+  .net-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.88rem;}
+  .net-table th{background:var(--navy-deep);color:var(--cyan);text-align:left;padding:10px 12px;font-family:var(--mono);font-weight:600;font-size:0.75rem;}
+  .net-table td{padding:11px 12px;border-bottom:1px solid var(--cyan-dim);background:var(--panel);vertical-align:top;color:var(--paper-dim);}
+  .net-table tr td:first-child{font-weight:700;color:var(--paper);width:18%;}
+
+  .fix-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.86rem;}
+  .fix-table th{background:var(--navy-deep);color:var(--cyan);text-align:left;padding:10px 12px;font-family:var(--mono);font-weight:600;font-size:0.75rem;}
+  .fix-table td{padding:11px 12px;border-bottom:1px solid var(--cyan-dim);vertical-align:top;color:var(--paper-dim);}
+  .fix-table tr td:first-child{background:rgba(232,112,79,0.08);border-right:3px solid var(--rust);width:44%;}
+  .fix-table tr td:last-child{background:var(--panel);border-left:3px solid #4FE88A;}
+
+  .chart-box{background:var(--panel);border:1px solid var(--cyan-dim);padding:18px 20px;margin:16px 0;}
+  .chart-title{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.04em;color:var(--cyan);margin-bottom:10px;}
+  .chart-box svg{width:100%;height:auto;display:block;}
+  .chart-label{font-family:var(--sans);fill:var(--paper);}
+  .chart-value{font-family:var(--mono);fill:var(--paper-dim);}
+  .chart-note{font-size:0.78rem;color:var(--paper-dim);margin-top:10px;font-style:italic;}
+
+  details.grade-card{background:var(--panel);border:1px solid var(--cyan-dim);margin:10px 0;border-radius:2px;}
+  details.grade-card summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  details.grade-card summary::-webkit-details-marker{display:none;}
+  details.grade-card summary::before{content:"+ ";color:var(--cyan);font-family:var(--mono);margin-right:2px;}
+  details.grade-card[open] summary::before{content:"\2212 ";}
+  .grade-card-topic{font-weight:700;color:var(--paper);font-size:0.95rem;}
+  .grade-card-badge{font-family:var(--mono);font-size:0.85rem;font-weight:700;color:var(--navy);background:var(--cyan);padding:3px 10px;border-radius:2px;white-space:nowrap;}
+  details.grade-card .grade-body{padding:0 16px 16px;border-top:1px solid var(--cyan-dim);}
+  .grade-row{padding:10px 0;border-bottom:1px solid rgba(185,199,214,0.15);font-size:0.86rem;color:var(--paper-dim);}
+  .grade-row:last-child{border-bottom:none;}
+  .grade-row .grade-label{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.04em;color:var(--cyan);display:block;margin-bottom:3px;}
+
+  .questions-box{background:var(--navy-deep);border-left:4px solid var(--rust);padding:26px;}
+  .questions-box .qw-label{font-family:var(--mono);color:var(--rust);font-size:0.78rem;letter-spacing:0.06em;margin-bottom:14px;}
+  .questions-box ol{margin:0;padding-left:20px;}
+  .questions-box li{font-size:1rem;color:var(--paper);margin-bottom:14px;}
+
+  details.sources-toggle{background:var(--panel);border:1px solid var(--cyan-dim);margin:10px 0;}
+  details.sources-toggle summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--cyan);list-style:none;font-family:var(--mono);font-size:0.85rem;}
+  details.sources-toggle summary::-webkit-details-marker{display:none;}
+  details.sources-toggle summary::before{content:"+ ";}
+  details.sources-toggle[open] summary::before{content:"\2212 ";}
+  details.sources-toggle .body{padding:0 16px 16px;font-size:0.85rem;color:var(--paper-dim);}
+  details.sources-toggle ul{margin:0;padding-left:18px;}
+  details.sources-toggle li{margin-bottom:6px;}
+
+  footer{padding:30px 0 56px;font-family:var(--mono);font-size:12px;color:var(--paper-dim);}
+  ul{padding-left:20px;color:var(--paper-dim);font-size:15.5px;}
+  li{margin-bottom:6px;}
+</style>
+<link rel="stylesheet" href="fd-parts.css?v=5">
+<style>
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;display:block;margin-top:2px}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;line-height:1.5}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name,.hb-foot .hb-sub{display:block}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a!important;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none!important}
+.hb-btn2{background:transparent;color:#d4af37!important}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+.hb-small a{color:#d4af37;text-decoration:underline}
+.hb-foot p{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+</style>
+<link rel="stylesheet" href="fd-look.css">
+<link rel="stylesheet" href="hive-look.css">
+<style>.fk{margin:0;background:#fff;color:#14213D;font:20px/1.55 Georgia,serif;overflow-wrap:anywhere}
+.fk .w{max-width:900px;margin:0 auto;padding:0 20px 60px}
+.fk h1{font:800 44px/1.12 "Playfair Display",Georgia,serif;margin:26px 0 10px}
+.fk h2{font:800 31px/1.2 "Playfair Display",Georgia,serif;margin:46px 0 14px;color:#0B2545}
+.fk a{color:#1B4F9C;font-weight:700}
+.fk .pv{background:#0B2545;color:#fff;padding:14px 20px;text-align:center;font-weight:700}
+.fk .sv{background:#EAF1FB;border-left:7px solid #1B4F9C;padding:18px 22px}
+.fk .sv li{margin:8px 0}
+.fk .c{border:2px solid #C9D6EA;border-radius:10px;padding:18px 20px;margin:14px 0}
+.fk .c b.h{display:block;font-size:23px;line-height:1.3;margin-bottom:6px}
+.fk .s{display:block;font-size:16.5px;margin-top:10px;color:#3b4a63}
+.fk .m b.h{font-size:34px;color:#1B4F9C}
+.fk svg{width:100%;height:auto;display:block}
+.fk .cap{font-size:18px;color:#3b4a63}
+.fk .t{border-left:5px solid #1B4F9C;padding-left:20px}
+.fk .t p{margin:0 0 14px}
+.fk .t b{display:block;color:#1B4F9C}
+.fk li{margin:9px 0}
+.fk .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.fk .g div{background:#EAF1FB;border-radius:10px;padding:16px;font-size:18px}
+.fk .fx{margin-top:60px;border-top:8px solid #C9971C;padding-top:8px}
+.fk .fx .c{border-color:#C9971C}
+.fk .old{color:#7a2b1d}
+.fk .new{background:#FFF6DC}
+@media(max-width:640px){.fk .g{grid-template-columns:1fr}.fk{font-size:19px}}.fk a{text-decoration:underline}.fk p,.fk li{color:#14213D;font-size:inherit}.fk section{padding:0}.fk .s{color:#3b4a63}</style>
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="hive-bee-mark.png" alt="Weber County Hive bee mark"><span><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span></span></a></div>
+<div class="up-top"><div class="in"><span><a href="index.html">← All Follow the Deed cases</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span></div></div>
+
+<!-- Utah Maps link -->
+<div style="background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:9px 16px;text-align:center;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;color:#b8956a;">See it on the map: <a href="https://weber-county-hive.github.io/utah-maps/utah-tax-increment-map.html" style="color:#d4af37;text-decoration:underline;text-underline-offset:2px;">MAP 001: Where Utah's Tax Increment Goes &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://weber-county-hive.github.io/utah-maps/ogden-valley-development.html" style="color:#d4af37;text-decoration:underline;text-underline-offset:2px;">MAP 003: Ogden Valley Development &rarr;</a></div>
+
+
+<header class="masthead">
+  <div class="blueprint-bg"></div>
+  <div class="wrap">
+    <div class="repo-tag">FOLLOW THE DEED &middot; CASE 09 · FD 200.05</div>
+    <h1 class="title">The Froerers and the Kiers: What the Records Show</h1>
+    <p class="dek">Weber County Commissioner Gage Froerer and the Kier family of Ogden owned a land company together for years. The land sits in the middle of the Nordic Valley ski village.</p>
+    <div class="pub-date">Posted Dec. 23, 2026</div>
+  </div>
+</header>
+<div class="fk"><div class="w">
+<div class="sv"><b>The short version</b><ul><li>In January 2006, Froerer and Bonnie Kier-Herrick signed the papers that created Nordic Valley Land Associates.</li><li>Kier Development held two-thirds. Froerer's side, J&amp;G Investment Partnership, held one-third.</li><li>The company held 50.5 acres that became part of the Nordic Village project.</li><li>While that company was still open, Froerer voted for a county item that paid for work by Kier Construction.</li><li>He recused from three ski village votes in 2022. He did not recuse from the November 2024 vote that created the public districts.</li></ul></div>
+<h2>How the land company was set up</h2><svg viewBox="0 0 900 1010" role="img" aria-label="Kier Development held two thirds and J and G Investment Partnership held one third of Nordic Valley Land Associates, whose land went to Nordic Village Venture in January 2023" font-family="Arial,Helvetica,sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1B4F9C"/></marker></defs><rect x="20" y="20" width="400" height="150" rx="14" fill="#EAF1FB" stroke="#1B4F9C" stroke-width="3"/><text x="220.0" y="72" font-size="32" font-weight="700" text-anchor="middle" fill="#14213D">The Kier side</text><text x="220.0" y="108" font-size="29" font-weight="400" text-anchor="middle" fill="#14213D">Bonnie Kier-Herrick</text><text x="220.0" y="144" font-size="29" font-weight="400" text-anchor="middle" fill="#14213D">Kimi Kier-Noar</text><rect x="480" y="20" width="400" height="150" rx="14" fill="#EAF1FB" stroke="#1B4F9C" stroke-width="3"/><text x="680.0" y="72" font-size="32" font-weight="700" text-anchor="middle" fill="#14213D">The Froerer side</text><text x="680.0" y="108" font-size="29" font-weight="400" text-anchor="middle" fill="#14213D">Gage Froerer</text><text x="680.0" y="144" font-size="29" font-weight="400" text-anchor="middle" fill="#14213D">and a family trust</text><line x1="220" y1="170" x2="220" y2="232" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><line x1="680" y1="170" x2="680" y2="232" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><rect x="20" y="240" width="400" height="130" rx="14" fill="#fff" stroke="#1B4F9C" stroke-width="3"/><text x="220.0" y="299" font-size="34" font-weight="700" text-anchor="middle" fill="#14213D">Kier Development</text><text x="220.0" y="338" font-size="32" font-weight="400" text-anchor="middle" fill="#14213D">2/3 share (67%)</text><rect x="480" y="240" width="400" height="130" rx="14" fill="#fff" stroke="#1B4F9C" stroke-width="3"/><text x="680.0" y="299" font-size="34" font-weight="700" text-anchor="middle" fill="#14213D">J&amp;G Investment</text><text x="680.0" y="338" font-size="32" font-weight="400" text-anchor="middle" fill="#14213D">1/3 share (33%)</text><line x1="220" y1="370" x2="340" y2="462" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><line x1="680" y1="370" x2="560" y2="462" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><rect x="120" y="470" width="660" height="170" rx="14" fill="#0B2545" stroke="#0B2545" stroke-width="3"/><text x="450.0" y="532" font-size="38" font-weight="700" text-anchor="middle" fill="#fff">Nordic Valley Land Associates</text><text x="450.0" y="571" font-size="31" font-weight="400" text-anchor="middle" fill="#fff">Jan. 2006 to Jan. 2026</text><text x="450.0" y="609" font-size="31" font-weight="400" text-anchor="middle" fill="#fff">50.5 acres at the ski village site</text><line x1="450" y1="640" x2="450" y2="722" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><rect x="120" y="730" width="660" height="110" rx="14" fill="#fff" stroke="#1B4F9C" stroke-width="3"/><text x="450.0" y="780" font-size="36" font-weight="700" text-anchor="middle" fill="#14213D">Nordic Village Venture</text><text x="450.0" y="819" font-size="31" font-weight="400" text-anchor="middle" fill="#14213D">got the land Jan. 27, 2023</text><line x1="450" y1="840" x2="450" y2="892" stroke="#1B4F9C" stroke-width="5" marker-end="url(#a)"/><rect x="120" y="900" width="660" height="95" rx="14" fill="#EAF1FB" stroke="#1B4F9C" stroke-width="3"/><text x="450.0" y="942" font-size="34" font-weight="700" text-anchor="middle" fill="#14213D">Nordic Village public district</text><text x="450.0" y="980" font-size="30" font-weight="400" text-anchor="middle" fill="#14213D">created Nov. 20, 2024</text></svg><p class="cap">Shares are from the 2005 articles, filed in 2006. The timeline below shows when each step happened.</p>
+<h2>The ties, one by one</h2><div class="c"><b class="h">1. They started the land company together</b>Bonnie Kier-Herrick and Gage Froerer are the two managers named on the papers that created Nordic Valley Land Associates. Both signed. The state filed it Jan. 6, 2006.<span class="s">Record: State filings for Nordic Valley Land Associates (entity 6090506-0160), released to the Hive by the <a href="https://businessregistration.utah.gov/EntitySearch/OnlineEntitySearch">Utah Division of Corporations</a> June 25, 2026, pages 1 and 5 to 8</span></div><div class="c"><b class="h">2. They split it two-thirds and one-third</b>The articles list Kier Development at 67% and J&amp;G Investment Partnership at 33%. Froerer signed as J&amp;G's manager.<span class="s">Record: State filings for Nordic Valley Land Associates (entity 6090506-0160), released to the Hive by the <a href="https://businessregistration.utah.gov/EntitySearch/OnlineEntitySearch">Utah Division of Corporations</a> June 25, 2026, pages 7 and 11</span></div><div class="c"><b class="h">3. They traded the registered agent job</b>The 2006 cover form names Froerer as agent; the articles attached to it name Kier-Herrick. In January 2010, Froerer took the job. On Feb. 22, 2012, it went back to Kier-Herrick, who held it until the company ended.<span class="s">Record: State filings for Nordic Valley Land Associates (entity 6090506-0160), released to the Hive by the <a href="https://businessregistration.utah.gov/EntitySearch/OnlineEntitySearch">Utah Division of Corporations</a> June 25, 2026, pages 1, 5, 12 and 13</span></div><div class="c"><b class="h">4. A Kier was the company's contact at Froerer's business address</b>The county's ski village rezone packet lists Nordic Valley Land Associates as an applicant, "Attn: Kimi Kier-Noar," at 2641 Washington Blvd., Ogden. State filings list that same address for Froerer and J&amp;G.<span class="s">Record: <a href="https://www.webercountyutah.gov/commission/documents/uploads/H3%20%20Rezone.pdf">Weber County rezone packet, Dec. 20, 2022</a>, Project Team page; state filings, page 11</span></div><div class="c"><b class="h">5. The Kiers handled the talks with the resort</b>Resort representative Laurent Jouffray told the Standard-Examiner that talks about the land were with the majority partner, the Kier Corp., and not with Froerer. Froerer put his own share at about 3.3%: a fifth of a family trust that held 16%.<span class="s">Record: <a href="https://www.standard.net/news/business/2022/dec/19/as-nordic-valley-ski-village-plans-edge-ahead-froerers-involvement-scrutinized">Standard-Examiner, Dec. 19, 2022</a></span></div><div class="c"><b class="h">6. The Kier office filed the last papers</b>An executive assistant at Kier Property Management signed the company's January 2025 report. The same person signed the January 2026 report and, a week later, its termination on Jan. 20, 2026.<span class="s">Record: State filings for Nordic Valley Land Associates (entity 6090506-0160), released to the Hive by the <a href="https://businessregistration.utah.gov/EntitySearch/OnlineEntitySearch">Utah Division of Corporations</a> June 25, 2026, pages 15 to 17</span></div><div class="c"><b class="h">7. Froerer listed the company again in 2025</b>A county note says he was "no longer owner as of February 2023." His Jan. 24, 2025 disclosure form lists Nordic Valley Land Associates among companies he owned or was an officer of that year or the year before. Asked who paid him $5,000 or more, he wrote that it was all of them.<span class="s">Record: <a href="https://www.standard.net/news/government/2023/apr/04/weber-county-commissioner-reports-he-no-longer-holds-stake-in-ski-village-land">Standard-Examiner, Apr. 4, 2023</a>; <a href="https://www.weber911.gov/disclosure/2025-Froerer.pdf">2025 disclosure form</a>, items 2A and 3A</span></div>
+<h2>Public and campaign money</h2><p>Kier Construction is run separately from the two sisters who manage Kier Development. The family's own history describes them as one "KIER Family of Companies," with brothers Steve and Scott Kier over construction and sisters Bonnie Kier-Herrick and Kimi Kier-Noar over property management. <a href="https://www.kier.org/an-enduring-legacy">Kier Construction, Aug. 5, 2021</a></p><div class="c m"><b class="h">$75,000</b>ARPA money to United Way for work by Kier Construction Corporation. Froerer seconded the Oct. 15, 2024 consent items that included it. The agenda line names United Way, not Kier. No recusal is recorded.<span class="s">Record: <a href="https://weber-county-hive.github.io/Transparency/who-got-the-arpa-money.html">Who Got the ARPA Money</a></span></div><div class="c m"><b class="h">$2.9 million</b>ARPA money awarded to the Housing Authority's 46-unit Meadowbrook Apartments in Ogden. Froerer sits on the Authority's board and moved the $1.9 million state share on Apr. 5, 2022. Kier Construction says it built a 46-unit Meadowbrook Apartments in Ogden, finished in 2025. Kier's post does not name the owner or the address, so the building contract is the record that would settle it.<span class="s">Record: <a href="https://weber-county-hive.github.io/Transparency/weber-housing-authority.html">Weber Housing Authority</a>; <a href="https://www.kier.org/meadowbrook-apartments-a-vibrant-new-community-comes-to-life">Kier Construction, June 9, 2025</a></span></div><div class="c m"><b class="h">$5,000</b>Two Kier companies gave Utah Forward PAC $2,500 each on May 3, 2022. The PAC gave Froerer's campaign $5,000 on July 11, 2022 and $5,000 on May 4, 2023. The PAC had many donors. No record we found ties the Kier gifts to the money he got.<span class="s">Record: <a href="https://weber-county-hive.github.io/Unelected-Power/laura-warburton.html">Laura Warburton case file</a>; <a href="https://disclosures.utah.gov/">state campaign reports</a></span></div>
+<h2>Timeline</h2><div class="t"><p><b>Aug. 29, 2003</b>Kier Development is formed.</p><p><b>Jan. 6, 2006</b>Kier-Herrick and Froerer start Nordic Valley Land Associates.</p><p><b>Jan. 2010</b>Froerer signs new articles. J&amp;G and Kier Development become the managers.</p><p><b>Feb. 22, 2012</b>Kier-Herrick replaces Froerer as registered agent.</p><p><b>Apr. 5, 2022</b>Froerer moves the $1.9 million Meadowbrook contract.</p><p><b>Aug. and Dec. 2022</b>Froerer recuses from three ski village votes. He files a written disclosure Nov. 20.</p><p><b>Jan. 27, 2023</b>The land goes to Nordic Village Venture.</p><p><b>Feb. 2023</b>Froerer files to dissolve J&amp;G.</p><p><b>Oct. 15, 2024</b>Froerer seconds consent items that include the $75,000 United Way payment.</p><p><b>Nov. 20, 2024</b>Froerer moves to create the Nordic Village public districts.</p><p><b>Jan. 24, 2025</b>His form lists Nordic Valley Land Associates.</p><p><b>Jan. 20, 2026</b>The Kier office files its termination.</p></div>
+<h2>Three ways to look at it</h2><div class="g"><div><b>Could help the public</b><br>The projects brought 46 low-income apartments and a nonprofit center. Froerer's stake was reported in the news as early as 2018.</div><div><b>Could cost the public</b><br>The minutes for the United Way and Meadowbrook votes do not mention the Kier partnership.</div><div><b>Not known yet</b><br>What each side was paid for the land, and who hired the Meadowbrook builder.</div></div>
+<h2>What we looked for and did not find</h2><ul><li>Any Weber County payment to Kier Property Management or Kier Development. We searched the 346 county payment reports that would open, from January 2019 through Dec. 21, 2026. The posted set has gaps in 2019 and 2020.</li><li>What the land company was paid, if anything, for the land. The county deed record lists zero.</li><li>Any record that Froerer told the county the Kiers were his business partners when Kier work came up.</li><li>Any family relation between the two families.</li></ul>
+<h2>Questions, and who to ask</h2><ol><li>Who owned the other part of J&amp;G? State papers give J&amp;G one-third. Froerer's 2022 disclosure gives his family trust 16%, about half of that.<br><b>Ask:</b> Gage Froerer, or the Weber County Clerk/Auditor, who keeps his forms.</li><li>What did Kier Development and J&amp;G get when the land changed hands?<br><b>Ask:</b> Kier Property Management; Nordic Village Venture.</li><li>Who built Meadowbrook, for how much, and how was the builder picked?<br><b>Ask:</b> Weber Housing Authority.</li><li>Why does the 2025 form list a company the county note says he left in February 2023?<br><b>Ask:</b> Gage Froerer; Weber County Clerk/Auditor.</li><li>Did he disclose the Kier partnership before the ARPA votes?<br><b>Ask:</b> Weber County Attorney's Office, civil division.</li></ol>
+<p>Business ties between an official and a company are legal. Utah law is mostly about telling the public. We report public records. You decide.</p>
+
+</div></div>
+<section class="up-connect" style="max-width:900px;margin:0 auto;padding:0 20px 30px"><h2>Connecting stories</h2><ul><li><a href="weber-hive-nordic-village-froerer.html">The Trustee Signed His Own Deal (FD Case 05)</a><span>What happened to the land after it left the company.</span></li><li><a href="https://weber-county-hive.github.io/Transparency/who-got-the-arpa-money.html">Who Got the ARPA Money</a><span>The United Way and Meadowbrook awards.</span></li><li><a href="https://weber-county-hive.github.io/Transparency/weber-housing-authority.html">Weber Housing Authority</a><span>The board Froerer sits on.</span></li></ul></section>
+<footer class="up-foot"><div class="in"><div id="up-shelf"></div></div></footer><script src="followthedeed-data.js?v=6"></script><script src="fd-shelf.js?v=5"></script>
+<div class="hb-foot"><img src="hive-bee-mark.png" alt=""><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span><span class="hb-tag">Local roots &middot; Statewide reporting &middot; Public records &middot; You decide</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-follow"><b>Follow the Hive:</b> <a href="https://webercountyhive.substack.com/subscribe">Subscribe free on Substack</a> · <a href="https://www.youtube.com/@WeberCountyHive">YouTube @WeberCountyHive</a> · <a href="https://www.instagram.com/uthivepolitics/">Instagram @uthivepolitics</a> · <a href="https://www.facebook.com/1143312335530461">Facebook: Weber County Hive</a> · <a href="https://www.tiktok.com/@webercountyhive">TikTok @webercountyhive</a> · <a href="https://bsky.app/profile/webercountyhive.bsky.social">Bluesky</a></p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Follow the Deed shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+
+
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

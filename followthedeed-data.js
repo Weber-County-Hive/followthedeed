@@ -114,5 +114,18 @@ const FOLLOWTHEDEED_CASES = [
     dateUpdated: "2026-12-23",
     summary: "The planned West Weber highway has been on public maps along 5100 West since 2001. This file lists who helped pick the route, which boards they sat on, and who owns land near it.",
     tags: ["highway", "West Weber Corridor", "SR-177", "5100 West", "Froerer", "MIDA", "WFRC", "Kerry Gibson", "Stuart Adams", "Mike Schultz", "Black Pine", "Bennet Farms", "Nilson Homes", "Hooper", "West Haven", "Plain City"]
+  },
+  {
+    id: "froerer-kier-ties",
+    shelf: "200",
+    callNumber: "FD 200.05",
+    title: "The Froerers and the Kiers: What the Records Show",
+    file: "weber-hive-froerer-kier-ties.html",
+    caseNumber: "09",
+    county: "Weber",
+    dateAdded: "2026-12-23",
+    dateUpdated: "2026-12-23",
+    summary: "Weber County Commissioner Gage Froerer and the Kier family of Ogden owned a land company together for years. The land sits in the middle of the Nordic Valley ski village.",
+    tags: ["Froerer", "Kier", "Nordic Valley Land Associates", "Kier Development", "J&G Investment Partnership", "Bonnie Kier-Herrick", "Kimi Kier-Noar", "Meadowbrook", "United Way", "ARPA", "Nordic Village"]
   }
 ];
