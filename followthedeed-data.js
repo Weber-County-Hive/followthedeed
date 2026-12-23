@@ -100,5 +100,19 @@ const FOLLOWTHEDEED_CASES = [
     dateUpdated: "2026-11-19",
     summary: "Ivory Homes pays Utah's school trust a share of every home it sells at Overland in Eagle Mountain. A 2020 letter agreement and a unanimous 2024 Trust Lands board vote lowered that share. In 2026 the board let Ivory sell the commercial land early, and Eagle Mountain set up a sales tax increment area for the shopping center there; the hearing notice requested up to $26.9 million.",
     tags: ["Overland", "Ivory Homes", "Trust Lands", "SITLA", "school trust", "Eagle Mountain", "Mid-Valley CRA", "Smith's", "Gamvroulas", "Mower", "Harris"]
+  },
+  {
+    id: "west-weber-highway",
+    shelf: "200",
+    callNumber: "FD 200.04",
+    title: "The Highway Route: Who Was at the Table, and Who Owns Land Near It",
+    file: "weber-hive-west-weber-highway.html",
+    plain: "weber-hive-west-weber-highway-plain.html",
+    caseNumber: "08",
+    county: "Weber",
+    dateAdded: "2026-12-23",
+    dateUpdated: "2026-12-23",
+    summary: "The planned West Weber highway has been on public maps along 5100 West since 2001. This file lists who helped pick the route, which boards they sat on, and who owns land near it.",
+    tags: ["highway", "West Weber Corridor", "SR-177", "5100 West", "Froerer", "MIDA", "WFRC", "Kerry Gibson", "Stuart Adams", "Mike Schultz", "Black Pine", "Bennet Farms", "Nilson Homes", "Hooper", "West Haven", "Plain City"]
   }
 ];
