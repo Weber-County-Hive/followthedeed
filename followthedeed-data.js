@@ -111,7 +111,7 @@ const FOLLOWTHEDEED_CASES = [
     caseNumber: "08",
     county: "Weber",
     dateAdded: "2026-12-23",
-    dateUpdated: "2026-12-23",
+    dateUpdated: "2026-12-24",
     summary: "The planned West Weber highway has been on public maps along 5100 West since 2001. This file lists who helped pick the route, which boards they sat on, and who owns land near it.",
     tags: ["highway", "West Weber Corridor", "SR-177", "5100 West", "Froerer", "MIDA", "WFRC", "Kerry Gibson", "Stuart Adams", "Mike Schultz", "Black Pine", "Bennet Farms", "Nilson Homes", "Hooper", "West Haven", "Plain City"]
   },
