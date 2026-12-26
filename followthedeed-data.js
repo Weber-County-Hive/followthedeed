@@ -55,7 +55,7 @@ const FOLLOWTHEDEED_CASES = [
     caseNumber: "04",
     county: "Box Elder",
     dateAdded: "2026-09-08",
-    dateUpdated: "2026-10-28",
+    dateUpdated: "2026-12-26",
     summary: "House Speaker Mike Schultz's ranching corporation won new water rights near the Great Salt Lake, approved by a state engineer who acknowledged impairment risk because the applicant held those rights himself — and a signed order that says a hearing wasn't held, when one was.",
     tags: ["Mike Schultz", "Keller Cattle Corp", "water rights", "Promontory", "Great Salt Lake", "State Engineer", "Farmland Reserve", "Golden Spike", "UIPA"]
   },
